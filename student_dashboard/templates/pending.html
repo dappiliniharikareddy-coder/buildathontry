@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Pending Tasks{% endblock %}
+
+{% block content %}
+<h2>📌 Pending Tasks</h2>
+
+{% if tasks %}
+    {% for task in tasks %}
+    <div class="task-card {{task.priority}}">
+        <h3>{{ task.task_name }}</h3>
+        <p>{{ task.description }}</p>
+        <p>📅 {{ task.task_date }} ⏰ {{ task.task_time }}</p>
+        <p>Priority: {{ task.priority }}</p>
+
+        <!-- Notes -->
+        <form method="POST" action="/add_note/{{ task.id }}">
+            <input type="text" name="note" value="{{ task.notes or '' }}" placeholder="Add Note" style="width:200px;">
+            <button type="submit">Save</button>
+        </form>
+
+        <!-- Progress buttons -->
+        <form method="POST" action="/update_progress/{{ task.id }}">
+            <button name="progress" value="25">25%</button>
+            <button name="progress" value="50">50%</button>
+            <button name="progress" value="75">75%</button>
+        </form>
+
+        <a href="/complete/{{ task.id }}"><button>Mark Complete</button></a>
+    </div>
+    {% endfor %}
+{% else %}
+<p>No pending tasks.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Add Task{% endblock %}
+
+{% block content %}
+<h2>➕ Add New Task</h2>
+<form method="POST" class="task-form">
+    <div class="row">
+        <input type="text" name="name" placeholder="Task Name" style="width:250px;" required>
+    </div>
+    <div class="row">
+        <textarea name="desc" placeholder="Description" style="height:60px;"></textarea>
+    </div>
+    <div class="row">
+        <label>Date:</label>
+        <input type="date" name="date" style="width:150px;" required>
+        <label>Time:</label>
+        <input type="time" name="time" style="width:100px;" required>
+    </div>
+    <div class="row">
+        <label>Priority:</label>
+        <select name="priority" style="width:150px;">
+            <option value="Important">🔴 Important</option>
+            <option value="Medium">🟡 Medium</option>
+            <option value="Normal">🟢 Normal</option>
+        </select>
+    </div>
+    <button type="submit">Save Task</button>
+</form>
+{% endblock %}

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="center-box">
+    <h2>✨ Create Account</h2>
+    <p id="quote"></p>
+
+    <form method="POST">
+        <input type="text" name="username" placeholder="Choose Username" required>
+
+        <div class="password-container">
+            <input type="password" id="password" name="password" placeholder="Choose Password" required>
+            <span class="eye-icon" 
+                  onmousedown="showPassword('password')" 
+                  onmouseup="hidePassword('password')" 
+                  onmouseleave="hidePassword('password')">&#128065;</span>
+        </div>
+
+        <button type="submit">Register</button>
+    </form>
+
+    <p>Already have account? <a href="/login">Login</a></p>
+</div>
+
+<script>
+function showPassword(id){
+    document.getElementById(id).type = 'text';
+}
+function hidePassword(id){
+    document.getElementById(id).type = 'password';
+}
+
+const quotes = [
+"Your journey starts today 🚀",
+"Dream big, work hard 💪",
+"Organize your success 🌷"
+];
+document.getElementById("quote").innerText =
+quotes[Math.floor(Math.random()*quotes.length)];
+</script>
+
+</body>
+</html>

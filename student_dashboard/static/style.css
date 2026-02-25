@@ -1,0 +1,149 @@
+body {
+    font-family: Arial;
+    background: #fef6fb;
+    margin:0;
+}
+
+.sidebar {
+    width: 220px;
+    height: 100vh;
+    background: #ffd6e8;
+    position: fixed;
+    padding: 20px;
+}
+
+.sidebar a {
+    display:block;
+    padding:10px;
+    text-decoration:none;
+    color:#333;
+    margin-bottom:10px;
+    background:#fff;
+    border-radius:8px;
+}
+
+.content {
+    margin-left:250px;
+    padding:20px;
+}
+
+button {
+    background:#cdb4db;
+    border:none;
+    padding:6px 10px;
+    border-radius:6px;
+    cursor:pointer;
+    margin-top:5px;
+}
+
+input, textarea, select {
+    width:100%;
+    padding:6px;
+    margin:5px 0;
+    border-radius:6px;
+    border:1px solid #ccc;
+}
+
+.center-box {
+    background: #ffe6f0;
+    padding: 30px;
+    border-radius: 12px;
+    width: 300px;
+    margin: 50px auto;
+    text-align: center;
+    box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+}
+
+.task-card {
+    background:#ffffff;
+    padding:15px;
+    margin-bottom:15px;
+    border-radius:10px;
+    box-shadow:0 3px 8px rgba(0,0,0,0.1);
+}
+
+.Important { border-left: 8px solid #ff6b6b; }
+.Medium { border-left: 8px solid #ffd93d; }
+.Normal { border-left: 8px solid #6bcb77; }
+
+.completed { border-left:8px solid #a0c4ff; }
+
+.task-card input { margin-bottom:5px; }
+.task-card button { margin-right:5px; }
+
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fef6fb; /* pastel pinkish background */
+    margin: 0;
+}
+
+.sidebar {
+    width: 220px;
+    height: 100vh;
+    background: #ffd6e8; /* pastel sidebar */
+    position: fixed;
+    padding: 20px;
+}
+
+.sidebar a {
+    display: block;
+    padding: 10px;
+    text-decoration: none;
+    color: #333;
+    margin-bottom: 10px;
+    background: #fff;
+    border-radius: 8px;
+}
+
+.content {
+    margin-left: 250px;
+    padding: 20px;
+}
+
+button {
+    background: #cdb4db; /* pastel button */
+    border: none;
+    padding: 8px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 8px;
+    margin: 5px 0;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+.center-box {
+    width: 350px;
+    margin: 100px auto;
+    padding: 30px;
+    background: #fff0f6; /* pastel box */
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+}
+
+/* password container with eye icon */
+.password-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.password-container input {
+    flex: 1;
+    padding-right: 30px; /* space for eye */
+}
+
+.password-container .eye-icon {
+    position: absolute;
+    right: 10px;
+    cursor: pointer;
+    font-size: 18px;
+    color: #555;
+    user-select: none;
+}

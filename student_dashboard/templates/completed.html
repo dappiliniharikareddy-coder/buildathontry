@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Completed Tasks{% endblock %}
+
+{% block content %}
+<h2>✅ Completed Tasks</h2>
+
+{% if tasks %}
+    {% for task in tasks %}
+    <div class="task-card completed">
+        <h3>{{ task.task_name }}</h3>
+        <p>Completed at: {{ task.completed_at }}</p>
+        <p>Notes: {{ task.notes or '' }}</p>
+    </div>
+    {% endfor %}
+{% else %}
+<p>No completed tasks yet.</p>
+{% endif %}
+{% endblock %}

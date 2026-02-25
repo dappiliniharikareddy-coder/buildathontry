@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="center-box">
+    <h2>🌸 Welcome Back</h2>
+    <p id="quote"></p>
+
+    <form method="POST">
+        <input type="text" name="username" placeholder="Username" required>
+
+        <div class="password-container">
+            <input type="password" id="login_password" name="password" placeholder="Password" required>
+            <span class="eye-icon" 
+                  onmousedown="showPassword('login_password')" 
+                  onmouseup="hidePassword('login_password')" 
+                  onmouseleave="hidePassword('login_password')">&#128065;</span>
+        </div>
+
+        <button type="submit">Login</button>
+    </form>
+
+    <p>New user? <a href="/register">Register Here</a></p>
+</div>
+
+<script>
+function showPassword(id){
+    document.getElementById(id).type = 'text';
+}
+function hidePassword(id){
+    document.getElementById(id).type = 'password';
+}
+
+const quotes = [
+"Believe in yourself 💫",
+"Progress, not perfection 🌿",
+"Stay disciplined 🔥",
+"Small steps matter 🌸"
+];
+document.getElementById("quote").innerText =
+quotes[Math.floor(Math.random()*quotes.length)];
+</script>
+
+</body>
+</html>

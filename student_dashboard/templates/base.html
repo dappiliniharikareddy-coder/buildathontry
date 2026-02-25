@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}My Planner{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h2>✨ My Planner</h2>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/add_task">Add Task</a>
+        <a href="/pending">Pending</a>
+        <a href="/completed">Completed</a>
+        <a href="/efficiency">Efficiency</a>
+        <a href="/logout">Logout</a>
+    </div>
+
+    <!-- Main content -->
+    <div class="content">
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

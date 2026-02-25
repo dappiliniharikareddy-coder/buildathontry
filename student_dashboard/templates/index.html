@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Productivity Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>🎯 Student Productivity Dashboard</h1>
+
+        <div class="quote-box">
+            💬 "{{ quote }}"
+        </div>
+
+        <!-- ADD TASK FORM -->
+        <form action="/add" method="POST" class="task-form">
+            <input type="text" name="title" placeholder="Task Title" required>
+            <textarea name="description" placeholder="Task Description" required></textarea>
+            <input type="datetime-local" name="deadline" required>
+            <button type="submit">Add Task 🚀</button>
+        </form>
+
+        <!-- TASK STATS -->
+        <div class="stats">
+            <p>Total: {{ total }}</p>
+            <p>Completed: {{ completed }}</p>
+            <p>Pending: {{ pending }}</p>
+            <p>⭐ Stars: {{ total_stars }}</p>
+        </div>
+
+        <!-- PROGRESS BAR -->
+        <div class="progress-container">
+            <div class="progress-bar" style="width: {{ progress }}%;">
+                {{ progress }}%
+            </div>
+        </div>
+
+        <!-- TASK LIST -->
+        <div class="task-list">
+            {% for task in tasks %}
+                <div class="task-card {% if task[4] == 1 %}completed{% endif %}">
+                    
+                    <h3>{{ task[1] }}</h3>
+                    <p>{{ task[2] }}</p>
+                    <p class="deadline">⏰ {{ task[3] }}</p>
+
+                    {% if task[4] == 0 %}
+                        <a href="/complete/{{ task[0] }}" class="complete-btn">Complete ⭐</a>
+                    {% else %}
+                        <span class="stars">⭐ x {{ task[5] }}</span>
+                    {% endif %}
+
+                    <a href="/delete/{{ task[0] }}" class="delete-btn">Delete 🗑</a>
+
+                </div>
+            {% endfor %}
+        </div>
+
+        <!-- PERFORMANCE CHART -->
+        <h2 style="text-align:center;">📊 Performance Overview</h2>
+
+        <canvas id="taskChart"></canvas>
+
+    </div>
+
+    <!-- Chart JS -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        const ctx = document.getElementById('taskChart').getContext('2d');
+
+        const taskChart = new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Completed', 'Pending'],
+                datasets: [{
+                    data: [{{ completed }}, {{ pending }}],
+                    backgroundColor: ['#caffbf', '#ffadad']
+                }]
+            },
+            options: {
+                responsive: true
+            }
+        });
+    </script>
+
+</body>
+</html>
